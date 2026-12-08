@@ -6,17 +6,18 @@ import PackageDescription
 let package = Package(
     name: "appinio_social_share",
     platforms: [
-        .iOS("12.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "appinio-social-share", targets: ["appinio_social_share"])
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        // Matches the podspec (FBSDKCoreKit / FBSDKShareKit ~> 18.0) so a consuming
-        // app resolves a single facebook-ios-sdk alongside flutter_facebook_auth
-        // (18.0.2 ..< 19.0.0).
-        .package(url: "https://github.com/facebook/facebook-ios-sdk", from: "18.0.2")
+        // Same major as the podspec, so a consuming app resolves a single
+        // facebook-ios-sdk alongside facebook_app_events. Keep the facebook/ URL
+        // that plugin uses (the SDK moved to meta/): SwiftPM flags one package
+        // under two URLs.
+        .package(url: "https://github.com/facebook/facebook-ios-sdk", from: "19.0.0")
     ],
     targets: [
         .target(
